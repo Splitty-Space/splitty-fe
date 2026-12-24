@@ -4,7 +4,7 @@
 // made by `npm run start:local` (NEXT_PUBLIC_MOCK_TELEGRAM_ENV=true).
 import "@/utils/mockTelegramEnv";
 import {usePathname, useRouter} from "next/navigation";
-import React, {Suspense, useCallback, useEffect, useMemo} from "react";
+import React, {useCallback, useEffect, useMemo} from "react";
 import i18next from "i18next";
 import "@/i18n";
 import dynamic from "next/dynamic"
@@ -392,13 +392,11 @@ export default function ClientLayout({children}: Readonly<{
                                 </Snackbar>
                             )}
 
-                            <Suspense>
-                                <Footer
-                                    friends={friends}
-                                    setSelectedFriends={setSelectedFriends}
-                                    setSearchValue={setSearchValue}
-                                />
-                            </Suspense>
+                            <Footer
+                                friends={friends}
+                                setSelectedFriends={setSelectedFriends}
+                                setSearchValue={setSearchValue}
+                            />
 
                             <Tour
                                 steps={tourConfig}

@@ -1,4 +1,4 @@
-const {test} = require("node:test");
+const {test, afterEach} = require("node:test");
 const assert = require("node:assert/strict");
 const load = require("./load-typescript.cjs");
 
@@ -19,7 +19,6 @@ function footer({pathname, query = "", friends}) {
         "next/navigation": {
             useRouter: () => router,
             usePathname: () => pathname,
-            useSearchParams: () => new URLSearchParams(query),
         },
         "@/const/tabIds": load("const/tabIds.ts"),
         "@/services/useMe": () => ({data: {id: 1}}),
@@ -40,8 +39,16 @@ function footer({pathname, query = "", friends}) {
     });
     const items = tree.props.children.props.children;
     const plus = items.find(item => item.props["aria-label"] === "expenses.AddAnExpense");
-    return {tapPlus: () => plus.props.onClick(), pushed, selected, urls};
+    const openUrl = search => {
+        globalThis.window = {location: {search}};
+    };
+    openUrl(query);
+    return {tapPlus: () => plus.props.onClick(), openUrl, pushed, selected, urls};
 }
+
+afterEach(() => {
+    delete globalThis.window;
+});
 
 const friends = [{id: 2, name: "Friend"}, {id: 3, name: "Other"}];
 
@@ -57,4 +64,12 @@ test("+ on a friend page does nothing until that friend is in the friends list",
     page.tapPlus();
     assert.deepEqual(page.selected, []);
     assert.deepEqual(page.pushed, []);
+});
+
+test("+ on a friend page reads the friend from the URL at tap time", () => {
+    const page = footer({pathname: "/friend", query: "friendId=2", friends});
+    page.openUrl("?friendId=3");
+    page.tapPlus();
+    assert.deepEqual(page.selected, [[friends[1]]]);
+    assert.deepEqual(page.pushed, [page.urls.addExpense]);
 });
