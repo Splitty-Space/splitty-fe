@@ -1,12 +1,8 @@
-import {test, expect, ME} from "./mockBackend";
+import {test, expect, ME, ALICE, friend} from "./mockBackend";
+import {expectParticipants} from "./helpers";
 import {addExpense, expenseParticipants} from "../const/urls";
 import type {Page} from "@playwright/test";
 
-const friend = (id: number, name: string, username: string) => ({
-    id, name, username, total: [], amount: 0, default_currency: "USD", expenses: [],
-});
-
-const ALICE = friend(2, "Alice", "alice");
 const BOB = friend(3, "Bob", "bobby");
 const CAROL = friend(4, "Carol", "zebra42");
 
@@ -77,11 +73,5 @@ test("Next opens the expense editor with me and the chosen friends", async ({pag
     await nextButton(page).click();
 
     await expect(page).toHaveURL(addExpense);
-
-    // The editor opens with one avatar per Participant, labelled by user id.
-    const participantPhotos = page.locator("#expense-add-main").getByRole("img", {name: /^User photo - \d+$/});
-    await expect(participantPhotos).toHaveCount(3);
-    for (const {id} of [ME, ALICE, CAROL]) {
-        await expect(participantPhotos.and(page.getByRole("img", {name: `User photo - ${id}`, exact: true}))).toBeVisible();
-    }
+    await expectParticipants(page, [ME, ALICE, CAROL]);
 });

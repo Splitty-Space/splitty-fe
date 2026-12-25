@@ -4,7 +4,7 @@ import {Tabbar} from "@telegram-apps/telegram-ui";
 import useDetectKeyboardOpen from "use-detect-keyboard-open";
 import {Icon24Group, Icon24Person, Icon24Stats, PlusIcon} from "@/Icons";
 import {useTranslation} from "react-i18next";
-import {usePathname, useRouter, useSearchParams} from "next/navigation";
+import {usePathname, useRouter} from "next/navigation";
 import {TabIds} from "@/const/tabIds";
 import useMe from "@/services/useMe";
 import {Friend} from "@/entities";
@@ -93,11 +93,12 @@ export default function Footer({
 
     const router = useRouter();
     const pathname = usePathname();
-    const searchParams = useSearchParams();
-    const friendId = parseId(searchParams.get(SEARCH_PARAMS.FRIEND_ID));
 
     const onBarItemClick = useCallback((id: number) => () => {
         if (id === TabIds.AddExpenseParticipants && pathname === friend) {
+            // Read at click time, not via useSearchParams: that hook would need a <Suspense>
+            // boundary, which keeps the footer out of the server HTML (docs/research/react-suspense-activity-viewtransition.md, 1.1).
+            const friendId = parseId(new URLSearchParams(window.location.search).get(SEARCH_PARAMS.FRIEND_ID));
             const selectedFriend = friends?.find(x => x.id === friendId);
             if (!selectedFriend) return;
             setSelectedFriends([selectedFriend]);
@@ -128,7 +129,7 @@ export default function Footer({
         if (id !== TabIds.Groups) {
             vibration();
         }
-    }, [pathname, friends, setSelectedFriends, friendId, setSearchValue, router, setIsGroupComingSoonSnackbarShown]);
+    }, [pathname, friends, setSelectedFriends, setSearchValue, router, setIsGroupComingSoonSnackbarShown]);
 
     const isKeyboardOpen = useDetectKeyboardOpen();
 
