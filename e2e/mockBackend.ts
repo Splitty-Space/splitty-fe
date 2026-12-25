@@ -13,6 +13,13 @@ export const ME = {
     isGuideShown: true,
 };
 
+// A friend as `GET /friends` returns it, with no balance and no expenses.
+export const friend = (id: number, name: string, username: string) => ({
+    id, name, username, total: [], amount: 0, default_currency: "USD", expenses: [],
+});
+
+export const ALICE = friend(2, "Alice", "alice");
+
 // 1×1 transparent PNG, so avatars load like real photos.
 const PHOTO = Buffer.from(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",

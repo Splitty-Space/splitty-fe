@@ -1,8 +1,7 @@
-import {test, expect, ME} from "./mockBackend";
+import {test, expect, ME, ALICE} from "./mockBackend";
+import {openTab} from "./helpers";
 import {account, friendsList} from "../const/urls";
 import type {Page} from "@playwright/test";
-
-const ALICE = {id: 2, name: "Alice", username: "alice", total: [], amount: 0, default_currency: "USD", expenses: []};
 
 declare global {
     interface Window {
@@ -28,9 +27,6 @@ const loaderShownOn = (page: Page) => page.evaluate(() => window.loaderShownOn);
 const forgetLoaders = (page: Page) => page.evaluate(() => {
     window.loaderShownOn = [];
 });
-// The Next.js dev tools button covers the Friends tab in `next dev`, so a real click would hit it.
-const openTab = (page: Page, name: string) =>
-    page.locator("footer").getByRole("button", {name, exact: true}).dispatchEvent("click");
 
 test("pages whose data is already loaded open without a loader", async ({backend, page}) => {
     backend.on("GET", "/friends", {json: {data: [ALICE], meta: {}}});
