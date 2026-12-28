@@ -8,6 +8,9 @@ export default defineConfig({
     fullyParallel: true,
     forbidOnly: !!process.env.CI,
     reporter: process.env.CI ? [["list"], ["html", {open: "never"}]] : "list",
+    // `next dev` compiles a route on its first visit, which takes longer than the default 5 s on CI runners,
+    // so an assertion right after the first navigation to a route (e.g. toHaveURL) would time out.
+    expect: {timeout: 15_000},
     use: {
         baseURL,
         locale: "en-US",
