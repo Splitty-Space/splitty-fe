@@ -1,10 +1,11 @@
 "use client"
 
-import {Suspense, useRef, useState} from "react";
+import {useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
 import classNames from "classnames";
 import Header from "@/app/components/header/header";
 import Main from "@/app/components/main/main";
+import SearchParamsBoundary from "@/app/components/searchParamsBoundary/searchParamsBoundary";
 import {AvatarStack, Caption, Divider, IconButton, Subheadline, Text, Title} from "@telegram-apps/telegram-ui";
 import {Icon28Edit} from "@telegram-apps/telegram-ui/dist/icons/28/edit";
 import {Icon28Bin} from "@/Icons";
@@ -21,6 +22,7 @@ import Avatar from "@/app/components/avatar/Avatar";
 import {formatDateTime} from "@/utils/formatDateTime";
 import {focusOnExpenseNameInput} from "@/app/expense/add/focusOnExpenseNameInput";
 import Loader from "@/app/components/loader/loader";
+import PageLoader from "@/app/components/loader/pageLoader";
 import useRefreshToken from "@/utils/useRefreshToken";
 import PullToRefresh from "@/app/components/pullToRefresh/pullToRefresh";
 import "./expenseDetails.css";
@@ -105,9 +107,7 @@ function ExpenseDetails() {
         .filter(({debt_amount}) => debt_amount > 0) ?? [];
 
     return loadingMe || isExpenseLoading ?
-        (<div className="flex flex-col items-center justify-center h-full">
-            <Loader/>
-        </div>)
+        <PageLoader/>
         : (
             <>
                 <Header
@@ -321,8 +321,8 @@ function ExpenseDetails() {
 
 export default function ExpenseDetailsRoute() {
     return (
-        <Suspense>
+        <SearchParamsBoundary>
             <ExpenseDetails/>
-        </Suspense>
+        </SearchParamsBoundary>
     );
 }

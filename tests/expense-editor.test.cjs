@@ -107,8 +107,8 @@ function editor(currency = "BTC", overrides = {}, {isProfileLoaded = true} = {})
         "@telegram-apps/telegram-ui": new Proxy({}, {get: (_, name) => name}),
         "./addExpense.css": {},
     };
-    for (const name of ["header/header", "main/main", "avatar/Avatar", "loader/loader", "pullToRefresh/pullToRefresh"]) mocks[`@/app/components/${name}`] = name;
-    // The route wraps the page in <Suspense>; render the page itself.
+    for (const name of ["header/header", "main/main", "avatar/Avatar", "loader/pageLoader", "searchParamsBoundary/searchParamsBoundary", "pullToRefresh/pullToRefresh"]) mocks[`@/app/components/${name}`] = name;
+    // The route wraps the page in <SearchParamsBoundary>; render the page itself.
     const Page = load("app/expense/add/page.tsx", mocks).default().props.children.type;
     let tree;
     const render = () => {
@@ -232,7 +232,7 @@ test("percent mode shows each allocation as a share of the total", () => {
 
 test("the editor waits for the profile before starting the draft", () => {
     const form = editor("USD", {}, {isProfileLoaded: false});
-    assert.equal(form.tree().type, "loader/loader");
+    assert.equal(form.tree().type, "loader/pageLoader");
     form.loadProfile();
     form.amount("10");
     form.toggle("expenses.SplitEquallyBetweenAll", false);
@@ -274,7 +274,7 @@ test("a saved edit goes back to the edited expense's details page", async () => 
 
 test("editing waits for the expense from the URL before starting the draft", () => {
     const form = editor("USD", {selectedFriends: [], expenseId: 7});
-    assert.equal(form.tree().type, "loader/loader");
+    assert.equal(form.tree().type, "loader/pageLoader");
 });
 
 test("a failed request for the edited expense can be retried by pulling down", async () => {

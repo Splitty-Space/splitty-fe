@@ -1,11 +1,12 @@
 "use client"
 
-import React, {Suspense, useCallback, useReducer, useRef, useState} from "react";
+import React, {useCallback, useReducer, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
 import classNames from "classnames";
 import Header from "@/app/components/header/header";
 import Main from "@/app/components/main/main";
-import Loader from "@/app/components/loader/loader";
+import SearchParamsBoundary from "@/app/components/searchParamsBoundary/searchParamsBoundary";
+import PageLoader from "@/app/components/loader/pageLoader";
 import PullToRefresh from "@/app/components/pullToRefresh/pullToRefresh";
 import {
     Button,
@@ -185,7 +186,7 @@ function AddExpense() {
                 </Main>
             );
         }
-        return <Loader/>;
+        return <PageLoader/>;
     }
 
     const {participants} = draft;
@@ -592,8 +593,8 @@ function AddExpense() {
 
 export default function AddExpenseRoute() {
     return (
-        <Suspense>
+        <SearchParamsBoundary>
             <AddExpense/>
-        </Suspense>
+        </SearchParamsBoundary>
     );
 }

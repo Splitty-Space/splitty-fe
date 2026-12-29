@@ -1,6 +1,6 @@
 "use client"
 
-import {useState, useEffect, useCallback, useRef, Suspense} from "react";
+import {useState, useEffect, useCallback, useRef} from "react";
 import {useTranslation} from "react-i18next";
 import {
     AvatarStack,
@@ -21,6 +21,7 @@ import {Arrow} from "@/Icons";
 import useMe from "@/services/useMe";
 import {formatDate} from "@/utils/formatDate";
 import Main from "@/app/components/main/main";
+import SearchParamsBoundary from "@/app/components/searchParamsBoundary/searchParamsBoundary";
 import {useRouter} from "next/navigation";
 import {expenseDetails, friendSettings, settleUp, settleUpPayment} from "@/const/urls";
 import {useStore} from "@/app/store";
@@ -397,8 +398,8 @@ function FriendPage() {
 
 export default function FriendPageRoute() {
     return (
-        <Suspense>
+        <SearchParamsBoundary>
             <FriendPage/>
-        </Suspense>
+        </SearchParamsBoundary>
     );
 }
