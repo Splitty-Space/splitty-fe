@@ -1,5 +1,7 @@
-export function formatDate(date: string) {
-    return new Intl.DateTimeFormat("en-US", {
+import {getDateLocale} from "@/utils/getDateLocale";
+
+export function formatDate(date: string, language?: string) {
+    return new Intl.DateTimeFormat(getDateLocale(language), {
         year: "numeric",
         month: "long",
         day: "numeric",

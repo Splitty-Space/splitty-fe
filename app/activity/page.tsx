@@ -122,7 +122,7 @@ export default function ActivityPage() {
             <div key={key} style={style} role="listitem">
                 <Cell
                     className="friends-list_shrink-0"
-                    subtitle={formatDateTime(created_at, me?.language ?? "en")}
+                    subtitle={formatDateTime(created_at, me?.language)}
                     before={<Avatar size={48} user_id={user?.id}/>}
                     onClick={onCellClick(expense)}
                 >

@@ -146,7 +146,8 @@ Layout около 520 строк, expense editor около 740. Tour добав
 - **Исправлено:** `useContentHeight.ts` использует `ResizeObserver` вместо layout measurement на каждом render. Это также реагирует на изменение размеров контейнера без React-render.
 - **Исправлено:** CurrencySelect управляется текущим value, option имеет явный код валюты без пробелов; Switch в виртуализированном выборе участников и формах отражает актуальное состояние.
 - **Исправлено:** удалены найденные TypeScript неиспользуемые imports/parameters, i18n debug отключён в production. Дополнительная проверка `--noUnusedLocals --noUnusedParameters` проходит.
-- **Остаётся:** `formatDate`/`formatDateTime` используют `en-US` вне зависимости от языка и могут бросить `RangeError` на невалидной дате; строки friends/settlement частично не локализованы. Нужны единая locale policy и fallback даты.
+- **Исправлено:** `formatDate`/`formatDateTime` и календарь выбора даты берут локаль из языка интерфейса через `utils/getDateLocale.ts` (`UA` → `uk`, неизвестный язык → английский).
+- **Остаётся:** `formatDate`/`formatDateTime` могут бросить `RangeError` на невалидной дате, нужен fallback; строки friends/settlement частично не локализованы.
 - **Остаётся:** `next/head` находится в client root App Router; в браузерной smoke-проверке заголовком оказался URL. При выделении Providers нужно перенести title/viewport в App Router metadata, рассмотреть доступность масштабирования вместо `user-scalable=no`.
 - **Остаётся:** безымянные icon buttons, фиксированные высоты/scroll-контейнеры, тёмная тема и iOS-стили для всех платформ. Нужны accessibility и Telegram iOS/Android проверки; это не основание для редизайна в аудите.
 - **Остаётся:** Groups скрыт из footer как Coming Soon; `/groups/add` после второго шага увеличивает enum без API-submit, поиск groups не фильтрует список. Это незавершённая функция, а не готовый модуль.

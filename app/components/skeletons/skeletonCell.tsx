@@ -12,7 +12,7 @@ const SkeletonCell = ({style, me}: { style: object, me?: Me }) => {
         <div style={style} role="listitem">
             <Cell
                 className="blur-block"
-                subtitle={formatDateTime("2025-04-05T23:11:18.682875", me?.language ?? "en")}
+                subtitle={formatDateTime("2025-04-05T23:11:18.682875", me?.language)}
                 before={<Avatar size={48} user_id={me?.id}/>}
             >
                 {`${t("settleUp.YouPaid")} ${me?.name ?? ""} some money`}
