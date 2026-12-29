@@ -1,10 +1,11 @@
+import Main from "@/app/components/main/main";
 import Loader from "./loader";
 
 // The loader of a page that has nothing else to show yet.
 const PageLoader = () => (
-    <div className="flex flex-col items-center justify-center h-full">
+    <Main center>
         <Loader/>
-    </div>
+    </Main>
 );
 
 export default PageLoader;

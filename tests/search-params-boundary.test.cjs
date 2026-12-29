@@ -15,3 +15,23 @@ test("a page that reads search parameters has a loader to show before it renders
     assert.equal(boundary.props.fallback.type, "PageLoader");
     assert.equal(boundary.props.children, "page");
 });
+
+// Every import of a page is replaced with its own path, which is enough to render the route wrapper.
+const stubbedImports = new Proxy({"react/jsx-runtime": {jsx: (type, props) => ({type, props})}}, {
+    get: (known, name) => known[name] ?? name,
+    getOwnPropertyDescriptor: (known, name) => ({value: known[name] ?? name, configurable: true, enumerable: true}),
+});
+
+for (const page of [
+    "app/friend/page.tsx",
+    "app/friend/settings/page.tsx",
+    "app/settleUp/page.tsx",
+    "app/settleUpPayment/page.tsx",
+    "app/expense/add/page.tsx",
+    "app/expense/details/page.tsx",
+]) {
+    test(`${page} shows the loader until it can read search parameters`, () => {
+        const Route = load(page, stubbedImports).default;
+        assert.equal(Route().type, "@/app/components/searchParamsBoundary/searchParamsBoundary");
+    });
+}
