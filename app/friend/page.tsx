@@ -219,7 +219,7 @@ function FriendPage() {
             <div key={key} style={style} role="listitem">
                 <Cell
                     className="friends-list_shrink-0"
-                    subtitle={formatDate(date)}
+                    subtitle={formatDate(date, me?.language)}
                     before={
                         <AvatarStack>
                             {participants.map((participant, index, array) =>
