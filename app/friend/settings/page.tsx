@@ -12,8 +12,9 @@ import {useRouter} from "next/navigation";
 import {popup} from "@telegram-apps/sdk";
 import Avatar from "@/app/components/avatar/Avatar";
 import Main from "@/app/components/main/main";
+import SearchParamsBoundary from "@/app/components/searchParamsBoundary/searchParamsBoundary";
 import "./friendSettings.css";
-import {Suspense, useRef} from "react";
+import {useRef} from "react";
 
 function FriendSettings() {
     const {t} = useTranslation();
@@ -103,8 +104,8 @@ function FriendSettings() {
 
 export default function FriendSettingsRoute() {
     return (
-        <Suspense>
+        <SearchParamsBoundary>
             <FriendSettings/>
-        </Suspense>
+        </SearchParamsBoundary>
     );
 }

@@ -56,8 +56,8 @@ function renderPayment({editing = false, paidByMe = false, amount = 10, mutation
         "@/const/searchParams": searchParams,
         "@/utils/withSearchParams": load("utils/withSearchParams.ts", {"@/const/searchParams": searchParams}),
     };
-    for (const name of ["header/header", "avatar/Avatar", "main/main", "loader/loader", "pullToRefresh/pullToRefresh"]) mocks[`@/app/components/${name}`] = name;
-    // The route wraps the page in <Suspense>; the page resolves the friend and renders the form.
+    for (const name of ["header/header", "avatar/Avatar", "main/main", "loader/pageLoader", "searchParamsBoundary/searchParamsBoundary", "pullToRefresh/pullToRefresh"]) mocks[`@/app/components/${name}`] = name;
+    // The route wraps the page in <SearchParamsBoundary>; the page resolves the friend and renders the form.
     const page = load("app/settleUpPayment/page.tsx", mocks).default().props.children;
     const form = page.type(page.props);
     if (isExpenseRequestFailed) return {calls, view: form, render: () => page.type(page.props)};

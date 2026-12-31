@@ -12,7 +12,7 @@ function friendSettings(friend) {
         setIsDeleteFriendSnackbarShown: () => {},
     };
     const Route = load("app/friend/settings/page.tsx", {
-        react: {useRef: initial => ({current: initial}), Suspense: "Suspense"},
+        react: {useRef: initial => ({current: initial})},
         "react/jsx-runtime": {jsx, jsxs: jsx, Fragment: "Fragment"},
         "react-i18next": {useTranslation: () => ({t: key => key})},
         "@/app/components/header/header": () => null,
@@ -26,6 +26,7 @@ function friendSettings(friend) {
         "@telegram-apps/sdk": {popup: {open: Object.assign(() => Promise.resolve("confirm"), {isAvailable: () => true})}},
         "@/app/components/avatar/Avatar": () => null,
         "@/app/components/main/main": "Main",
+        "@/app/components/searchParamsBoundary/searchParamsBoundary": "SearchParamsBoundary",
         "./friendSettings.css": {},
     }).default;
     const FriendSettings = Route().props.children.type;

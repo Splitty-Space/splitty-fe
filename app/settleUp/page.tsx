@@ -11,6 +11,7 @@ import {SEARCH_PARAMS} from "@/const/searchParams";
 import {withSearchParams} from "@/utils/withSearchParams";
 import Avatar from "@/app/components/avatar/Avatar";
 import Main from "@/app/components/main/main";
+import SearchParamsBoundary from "@/app/components/searchParamsBoundary/searchParamsBoundary";
 import Username from "@/app/components/username/username";
 import {AutoSizer, List} from "react-virtualized";
 import SkeletonCell from "@/app/components/skeletons/skeletonCell";
@@ -19,7 +20,6 @@ import compactNumber from "@/utils/compactNumber";
 import classNames from "classnames";
 import useContentHeight from "@/hooks/useContentHeight";
 import {listAccessibilityProps} from "@/app/components/listAccessibilityProps";
-import {Suspense} from "react";
 
 function SettleUp() {
     const {t} = useTranslation();
@@ -107,8 +107,8 @@ function SettleUp() {
 
 export default function SettleUpRoute() {
     return (
-        <Suspense>
+        <SearchParamsBoundary>
             <SettleUp/>
-        </Suspense>
+        </SearchParamsBoundary>
     );
 }

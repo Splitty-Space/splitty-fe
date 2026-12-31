@@ -1,6 +1,6 @@
 "use client"
 
-import React, {Suspense, useRef, useState} from "react";
+import React, {useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
 import classNames from "classnames";
 import dayjs, {Dayjs} from "dayjs";
@@ -19,7 +19,8 @@ import {SEARCH_PARAMS} from "@/const/searchParams";
 import {withSearchParams} from "@/utils/withSearchParams";
 import Avatar from "@/app/components/avatar/Avatar";
 import Main from "@/app/components/main/main";
-import Loader from "@/app/components/loader/loader";
+import SearchParamsBoundary from "@/app/components/searchParamsBoundary/searchParamsBoundary";
+import PageLoader from "@/app/components/loader/pageLoader";
 import PullToRefresh from "@/app/components/pullToRefresh/pullToRefresh";
 import useRefreshToken from "@/utils/useRefreshToken";
 import {useFriend} from "@/hooks/useSelectedFriend";
@@ -54,7 +55,7 @@ function SettleUpPayment() {
             </Main>
         );
     }
-    if (loading || !me || !friend || (isEditing && !expense)) return <Loader/>;
+    if (loading || !me || !friend || (isEditing && !expense)) return <PageLoader/>;
 
     return (
         <SettleUpPaymentForm
@@ -260,8 +261,8 @@ function SettleUpPaymentForm({me, friend, selectedExpense, defaultCurrency, refe
 
 export default function SettleUpPaymentRoute() {
     return (
-        <Suspense>
+        <SearchParamsBoundary>
             <SettleUpPayment/>
-        </Suspense>
+        </SearchParamsBoundary>
     );
 }
