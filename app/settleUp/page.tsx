@@ -12,6 +12,7 @@ import {withSearchParams} from "@/utils/withSearchParams";
 import Avatar from "@/app/components/avatar/Avatar";
 import Main from "@/app/components/main/main";
 import SearchParamsBoundary from "@/app/components/searchParamsBoundary/searchParamsBoundary";
+import Loader from "@/app/components/loader/loader";
 import Username from "@/app/components/username/username";
 import {AutoSizer, List} from "react-virtualized";
 import SkeletonCell from "@/app/components/skeletons/skeletonCell";
@@ -26,7 +27,8 @@ function SettleUp() {
 
     const {data: me} = useMe();
 
-    const {friend: selectedFriend} = useSelectedFriend();
+    const {friend: selectedFriend, loadingFriends} = useSelectedFriend();
+    const isLoading = loadingFriends && !selectedFriend;
 
     const router = useRouter();
 
@@ -85,22 +87,25 @@ function SettleUp() {
                 }
             />
 
-            <Main ref={refContainer}>
-                {/* @ts-ignore */}
-                <AutoSizer>
-                    {({width}) => (
-                        // @ts-ignore
-                        <List
-                            {...listAccessibilityProps}
-                            width={width}
-                            height={height}
-                            rowHeight={68}
-                            rowCount={selectedFriend?.total.length || 0}
-                            rowRenderer={rowRenderer}
-                            overscanRowCount={20}
-                        />
-                    )}
-                </AutoSizer>
+            <Main ref={refContainer} center={isLoading}>
+                {isLoading ?
+                    <Loader/> :
+                    // @ts-ignore
+                    <AutoSizer>
+                        {({width}) => (
+                            // @ts-ignore
+                            <List
+                                {...listAccessibilityProps}
+                                width={width}
+                                height={height}
+                                rowHeight={68}
+                                rowCount={selectedFriend?.total.length || 0}
+                                rowRenderer={rowRenderer}
+                                overscanRowCount={20}
+                            />
+                        )}
+                    </AutoSizer>
+                }
             </Main>
         </>);
 }

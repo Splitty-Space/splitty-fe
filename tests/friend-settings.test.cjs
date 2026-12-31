@@ -26,6 +26,7 @@ function friendSettings(friend) {
         "@telegram-apps/sdk": {popup: {open: Object.assign(() => Promise.resolve("confirm"), {isAvailable: () => true})}},
         "@/app/components/avatar/Avatar": () => null,
         "@/app/components/main/main": "Main",
+        "@/app/components/loader/loader": "Loader",
         "@/app/components/searchParamsBoundary/searchParamsBoundary": "SearchParamsBoundary",
         "./friendSettings.css": {},
     }).default;

@@ -26,7 +26,8 @@ const PHOTO = Buffer.from(
     "base64",
 );
 
-type Response = {status?: number, json: unknown} | {status?: number, body: Buffer, contentType: string};
+// `after` holds the response back until it resolves, to look at a page while it loads.
+type Response = {status?: number, after?: Promise<void>} & ({json: unknown} | {body: Buffer, contentType: string});
 
 interface Mock {
     method: string;
@@ -58,6 +59,7 @@ export class MockBackend {
         }
 
         const {response} = mock;
+        await response.after;
         if ("json" in response) {
             await route.fulfill({status: response.status ?? 200, json: response.json});
         } else {
