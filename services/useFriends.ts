@@ -34,9 +34,13 @@ const useFriends = (searchValue: string): UseFriends => {
             (user.username ?? "").toLowerCase().includes(searchValue.toLowerCase()));
     }
 
+    // axios-hooks reports `loading` only after the render that brings the token, so for that render
+    // there is neither a response nor an error yet.
+    const isNotRequestedYet = !data && !error;
+
     return {
         data: filteredData,
-        loadingFriends: !token || loading,
+        loadingFriends: !token || loading || isNotRequestedYet,
         error,
         refetchFriends
     };

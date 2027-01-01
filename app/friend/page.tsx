@@ -56,6 +56,8 @@ function FriendPage() {
     const [loadingExpenses, setLoadingExpenses] = useState(true);
     const [token, refreshToken] = useRefreshToken();
 
+    const isLoading = loadingExpenses || loadingMe;
+
     const [refContainer, height] = useContentHeight();
 
     useEffect(() => {
@@ -350,10 +352,10 @@ function FriendPage() {
             <Main
                 ref={refContainer}
                 className="padding-top-0 grow"
-                center={loadingExpenses}
+                center={isLoading}
                 style={{height: expenses?.length > 0 ? "auto" : "calc(100% - 16rem)"}}
             >
-                {loadingExpenses || loadingMe ?
+                {isLoading ?
                     <Loader/> :
                     expenses?.length > 0 ?
                         <PullToRefresh onRefresh={onRefresh}>

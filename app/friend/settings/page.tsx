@@ -13,6 +13,7 @@ import {popup} from "@telegram-apps/sdk";
 import Avatar from "@/app/components/avatar/Avatar";
 import Main from "@/app/components/main/main";
 import SearchParamsBoundary from "@/app/components/searchParamsBoundary/searchParamsBoundary";
+import Loader from "@/app/components/loader/loader";
 import "./friendSettings.css";
 import {useRef} from "react";
 
@@ -22,7 +23,9 @@ function FriendSettings() {
     const mutationInFlight = useRef(false);
 
     const setIsDeleteFriendSnackbarShown = useStore((state) => state.setIsDeleteFriendSnackbarShown);
-    const {refetchFriends, friend} = useSelectedFriend();
+    const {refetchFriends, friend, loadingFriends} = useSelectedFriend();
+    // Deleting reloads the friends list; the page keeps the friend it already shows.
+    const isLoading = loadingFriends && !friend;
 
     const router = useRouter();
 
@@ -62,40 +65,45 @@ function FriendSettings() {
                 subHeaderClassName="justify-content-center"
             />
 
-            <Main>
-                <div className="flex flex-col items-center justify-center p-4">
-                    <Avatar
-                        size={96}
-                        user_id={friend?.id}
-                    />
+            <Main center={isLoading}>
+                {isLoading ?
+                    <Loader/> :
+                    <>
+                        <div className="flex flex-col items-center justify-center p-4">
+                            <Avatar
+                                size={96}
+                                user_id={friend?.id}
+                            />
 
-                    {friend?.name &&
-                        <Title
-                            level="1"
-                            weight="1"
-                            className="mt-2"
-                        >
-                            {friend?.name}
-                        </Title>
-                    }
+                            {friend?.name &&
+                                <Title
+                                    level="1"
+                                    weight="1"
+                                    className="mt-2"
+                                >
+                                    {friend?.name}
+                                </Title>
+                            }
 
-                    {friend?.username &&
-                        <Text weight="3" className="opacity-50">
-                            {"@" + friend?.username}
-                        </Text>
-                    }
-                </div>
+                            {friend?.username &&
+                                <Text weight="3" className="opacity-50">
+                                    {"@" + friend?.username}
+                                </Text>
+                            }
+                        </div>
 
-                {friend &&
-                    <List>
-                        <Cell
-                            className="friendSettings_delete"
-                            onClick={openDeleteConfirmPopup}
-                        >
-                            Delete from friends
-                        </Cell>
-                        <Divider/>
-                    </List>
+                        {friend &&
+                            <List>
+                                <Cell
+                                    className="friendSettings_delete"
+                                    onClick={openDeleteConfirmPopup}
+                                >
+                                    Delete from friends
+                                </Cell>
+                                <Divider/>
+                            </List>
+                        }
+                    </>
                 }
             </Main>
         </>
