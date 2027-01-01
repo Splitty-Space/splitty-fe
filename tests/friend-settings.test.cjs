@@ -20,7 +20,7 @@ function friendSettings(friend) {
         "@telegram-apps/telegram-ui": {Cell: "Cell", Divider: "Divider", List: "List", Text: "Text", Title: "Title"},
         "@/services/deleteFriend": {deleteFriend: () => Promise.resolve()},
         "@/app/store": {useStore: selector => selector(state)},
-        "@/hooks/useSelectedFriend": () => ({friend, refetchFriends: () => Promise.resolve()}),
+        "@/hooks/useSelectedFriend": () => ({friend, loadingFriends: !friend, refetchFriends: () => Promise.resolve()}),
         "@/const/urls": load("const/urls.ts"),
         "next/navigation": {useRouter: () => router},
         "@telegram-apps/sdk": {popup: {open: Object.assign(() => Promise.resolve("confirm"), {isAvailable: () => true})}},
@@ -43,10 +43,11 @@ const find = (node, match) => {
         }
         return undefined;
     }
-    if (node.props && match(node.props)) return node;
+    if (node.props && match(node.props, node.type)) return node;
     return find(node.props?.children, match);
 };
 const deleteButton = tree => find(tree, props => props.className === "friendSettings_delete");
+const findType = (tree, type) => find(tree, (_, nodeType) => nodeType === type);
 const settle = () => new Promise(resolve => setImmediate(resolve));
 
 test("deleting a friend replaces the settings page with the friends list", async () => {
@@ -59,6 +60,7 @@ test("deleting a friend replaces the settings page with the friends list", async
 
 test("offers no friend action until the friend has loaded", () => {
     const page = friendSettings(undefined);
+    assert.ok(findType(page.render(), "Loader"));
     assert.equal(deleteButton(page.render()), undefined);
     assert.equal(find(page.render(), props => typeof props.onClick === "function"), undefined);
 });

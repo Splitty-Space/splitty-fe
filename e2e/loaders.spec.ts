@@ -18,6 +18,25 @@ const gate = () => {
 // The page loader sits right inside <main>; pull-to-refresh keeps its own hidden one deeper.
 const pageLoader = (page: Page) => page.locator("main > .loader");
 
+declare global {
+    interface Window {
+        loaderHistory: boolean[];
+    }
+}
+
+/** Records each time the page loader appears or goes away, including for a single render. */
+const recordLoader = (page: Page) => page.addInitScript(() => {
+    window.loaderHistory = [];
+    new MutationObserver(() => {
+        const isShown = !!document.querySelector("main > .loader");
+        if (isShown !== (window.loaderHistory.at(-1) ?? false)) {
+            window.loaderHistory.push(isShown);
+        }
+    }).observe(document, {childList: true, subtree: true});
+});
+
+const loaderHistory = (page: Page) => page.evaluate(() => window.loaderHistory);
+
 const expectCenteredLoader = async (page: Page) => {
     await expect(pageLoader(page)).toBeVisible();
     // Layout offsets, because the loader spins and its bounding box changes with every frame.
@@ -60,3 +79,24 @@ test("the friend page keeps its loader centered when the profile loads last", as
     profile.open();
     await expect(pageLoader(page)).toHaveCount(0);
 });
+
+for (const {path, content} of [
+    {path: friend, content: "Add first expense"},
+    {path: friendSettings, content: "Delete from friends"},
+]) {
+    test(`${path} shows its loader once, without a gap when the Session begins`, async ({backend, page}) => {
+        const friends = gate();
+        backend
+            .on("GET", "/friends", {json: {data: [INDEBTED_ALICE], meta: {}}, after: friends.opened})
+            .on("GET", "/expenses", {json: {data: [], meta: {has_more: false}}});
+        await recordLoader(page);
+        const profileLoaded = page.waitForResponse((response) => new URL(response.url()).pathname === "/me");
+        await page.goto(urlFor(path));
+        await profileLoaded;
+        await expect(pageLoader(page)).toBeVisible();
+
+        friends.open();
+        await expect(page.locator("main").getByText(content)).toBeVisible();
+        expect(await loaderHistory(page)).toEqual([true, false]);
+    });
+}
